@@ -2,7 +2,6 @@
 
 export(BaCoN)
 export(BaCoN_sanity_check)
-export(BaCoN_slow)
 export(BufferingPrediction)
 export(annotate_predictions)
 export(bacon_scores)

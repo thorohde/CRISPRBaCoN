@@ -17,7 +17,7 @@ test_that("invalid cell lines are removed and reported", {
     missing = c(1, NA, 3, 4)
   )
 
-  expect_output(result <- remove_dependent_cell_lines(x), "non-finite values")
+  expect_message(result <- remove_dependent_cell_lines(x), "non-finite values")
   expect_identical(result, x["valid", , drop = FALSE])
   expect_silent(remove_dependent_cell_lines(x, verbose = FALSE))
 })

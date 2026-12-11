@@ -1,7 +1,8 @@
 #' Rank buffering predictions
 #'
 #' @param object A `BufferingPrediction` object with computed BaCoN scores.
-#' @param pairs Maximum number of predictions to return.
+#' @param pairs Requested number of predictions. All pairs tied at the score
+#'   cutoff are included, so the result may contain more than this number.
 #' @return A data frame of ranked positive-scoring gene pairs with correlations.
 #'   Use [annotate_predictions()] to add annotations and an FDR estimate.
 #' @examples
@@ -40,10 +41,14 @@ methods::setMethod(
     } else {
       object@correlations[.indices]
     }
-    .order <- head(
-      order(.scores[.indices], .correlations, decreasing = TRUE),
-      pairs
-    )
+    .order <- order(.scores[.indices], .correlations, decreasing = TRUE)
+    .selected <- head(.order, pairs)
+    if (length(.selected) > 0) {
+      .cutoff <- .scores[.indices][tail(.selected, 1)]
+      .order <- .order[.scores[.indices][.order] >= .cutoff]
+    } else {
+      .order <- .selected
+    }
     .indices <- .indices[.order, , drop = FALSE]
 
     data.frame(

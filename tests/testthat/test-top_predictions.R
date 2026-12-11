@@ -28,6 +28,19 @@ test_that("top predictions rank pairs without annotations", {
   expect_equal(nrow(top_predictions(object, pairs = 1)), 1)
 })
 
+test_that("top predictions include all pairs tied at the score cutoff", {
+  object <- make_top_prediction()
+  object@bacon_scores["C", "C"] <- 0.8
+  object@bacon_scores["A", "B"] <- 0.7
+  object@correlations["B", "C"] <- 0.1
+  object@correlations["C", "C"] <- 0.5
+
+  result <- top_predictions(object, pairs = 2)
+  expect_identical(result$expression_gene, c("A", "C", "B"))
+  expect_equal(result$score, c(0.9, 0.8, 0.8))
+  expect_identical(result$rank, 1:3)
+})
+
 test_that("predictions can be annotated with cumulative FDR", {
   object <- make_top_prediction()
   predictions <- top_predictions(object)

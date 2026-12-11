@@ -12,7 +12,8 @@ top_predictions(object, pairs = 10000)
 \arguments{
 \item{object}{A \code{BufferingPrediction} object with computed BaCoN scores.}
 
-\item{pairs}{Maximum number of predictions to return.}
+\item{pairs}{Requested number of predictions. All pairs tied at the score
+cutoff are included, so the result may contain more than this number.}
 }
 \value{
 A data frame of ranked positive-scoring gene pairs with correlations.

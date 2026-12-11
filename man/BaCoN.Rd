@@ -3,15 +3,12 @@
 \name{BaCoN}
 \alias{BaCoN}
 \alias{BaCoN,matrix-method}
-\alias{BaCoN_slow}
 \alias{BaCoN,BufferingPrediction-method}
 \title{Calculate BaCoN scores}
 \usage{
 BaCoN(input_matrix, cf = 0.05, verbose = TRUE)
 
 \S4method{BaCoN}{matrix}(input_matrix, cf = 0.05, verbose = TRUE)
-
-BaCoN_slow(input_matrix, cf = 0.05, verbose = TRUE)
 
 \S4method{BaCoN}{BufferingPrediction}(input_matrix, cf = 0.05, verbose = TRUE)
 }
@@ -23,8 +20,7 @@ correlations.}
 \item{cf}{Correction factor used when comparing correlation values.
 Defaults to 0.05.}
 
-\item{verbose}{Whether to show progress for \code{BaCoN_slow()}. Accepted for
-compatibility by \code{BaCoN()}, which does not display progress.}
+\item{verbose}{Accepted for compatibility; \code{BaCoN()} does not display progress.}
 }
 \value{
 For a matrix, a BaCoN score matrix with the same dimensions and
@@ -36,8 +32,7 @@ containing the scores, accessible with \code{\link[=bacon_scores]{bacon_scores()
 Applies the Balanced Correlation Network transformation to a correlation
 matrix by comparing each value with values in its row and column. For a
 \code{BufferingPrediction} object, uses its stored correlations, which must first
-be computed with \code{\link[=correlate]{correlate()}}. \code{BaCoN_slow()} provides the original R
-implementation for matrix inputs.
+be computed with \code{\link[=correlate]{correlate()}}.
 }
 \examples{
 correlations <- matrix(c(0.2, -0.5, 0.8, 0.1), nrow = 2,

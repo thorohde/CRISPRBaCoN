@@ -1,3 +1,8 @@
+#' CRISPRBaCoN: Predict Gene Buffering
+#'
+#' Compute balanced correlation networks from gene expression and fitness data
+#' using [BaCoN()] to help predict gene buffering relationships.
+#'
 #' @keywords internal
 "_PACKAGE"
 
