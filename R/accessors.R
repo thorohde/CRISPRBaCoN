@@ -26,6 +26,20 @@ methods::setMethod(
 
 #' @rdname expression_matrix
 #' @export
+methods::setGeneric("original_expression", function(object) {
+  methods::standardGeneric("original_expression")
+})
+
+#' @rdname expression_matrix
+#' @export
+methods::setMethod(
+  "original_expression",
+  "BufferingPrediction",
+  function(object) t(SummarizedExperiment::assay(object@expression, "original"))
+)
+
+#' @rdname expression_matrix
+#' @export
 methods::setGeneric("fitness", function(object) {
   methods::standardGeneric("fitness")
 })
@@ -58,4 +72,25 @@ methods::setGeneric("bacon_scores", function(object) {
 #' @export
 methods::setMethod("bacon_scores", "BufferingPrediction", function(object) {
   object@bacon_scores
+})
+
+#' @rdname expression_matrix
+#' @return `regression_results()` returns a list with `scores`, `p_values`,
+#'   `slopes`, and `covariate`. The matrices have expression genes in rows and
+#'   fitness genes in columns; `covariate` is the adjustment column name or
+#'   `NULL` if no adjustment was used.
+#' @export
+methods::setGeneric("regression_results", function(object) {
+  methods::standardGeneric("regression_results")
+})
+
+#' @rdname expression_matrix
+#' @export
+methods::setMethod("regression_results", "LinregBufferingPrediction", function(object) {
+  list(
+    scores = object@regression_scores,
+    p_values = object@regression_p_values,
+    slopes = object@regression_slopes,
+    covariate = object@regression_covariate
+  )
 })

@@ -5,18 +5,38 @@
 \alias{top_predictions,BufferingPrediction-method}
 \title{Rank buffering predictions}
 \usage{
-top_predictions(object, pairs = 10000)
+top_predictions(
+  object,
+  pairs = 10000,
+  reference_correlations = NULL,
+  score = "BaCoN"
+)
 
-\S4method{top_predictions}{BufferingPrediction}(object, pairs = 10000)
+\S4method{top_predictions}{BufferingPrediction}(
+  object,
+  pairs = 10000,
+  reference_correlations = NULL,
+  score = "BaCoN"
+)
 }
 \arguments{
 \item{object}{A \code{BufferingPrediction} object with computed BaCoN scores.}
 
 \item{pairs}{Requested number of predictions. All pairs tied at the score
 cutoff are included, so the result may contain more than this number.}
+
+\item{reference_correlations}{Optional reference correlation matrix, aligned
+by gene names and used to break score ties. Missing values rank last. For
+corrected analyses, this can be the uncorrected correlation matrix. When
+omitted, object correlations are used to break ties.}
+
+\item{score}{Score to rank: \code{"BaCoN"} (default), \code{"correlation"}, or
+\code{"regression"} for a \code{LinregBufferingPrediction}.}
 }
 \value{
-A data frame of ranked positive-scoring gene pairs with correlations.
+A data frame of ranked positive-scoring gene pairs. \code{correlation}
+contains object correlations and \code{reference_correlation} contains reference
+correlations, or missing values when no reference was supplied.
 Use \code{\link[=annotate_predictions]{annotate_predictions()}} to add annotations and an FDR estimate.
 }
 \description{

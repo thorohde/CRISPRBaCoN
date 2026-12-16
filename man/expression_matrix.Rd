@@ -3,17 +3,25 @@
 \name{expression_matrix}
 \alias{expression_matrix}
 \alias{expression_matrix,BufferingPrediction-method}
+\alias{original_expression}
+\alias{original_expression,BufferingPrediction-method}
 \alias{fitness}
 \alias{fitness,BufferingPrediction-method}
 \alias{correlations}
 \alias{correlations,BufferingPrediction-method}
 \alias{bacon_scores}
 \alias{bacon_scores,BufferingPrediction-method}
+\alias{regression_results}
+\alias{regression_results,LinregBufferingPrediction-method}
 \title{Access buffering prediction data and results}
 \usage{
 expression_matrix(object)
 
 \S4method{expression_matrix}{BufferingPrediction}(object)
+
+original_expression(object)
+
+\S4method{original_expression}{BufferingPrediction}(object)
 
 fitness(object)
 
@@ -26,12 +34,21 @@ correlations(object)
 bacon_scores(object)
 
 \S4method{bacon_scores}{BufferingPrediction}(object)
+
+regression_results(object)
+
+\S4method{regression_results}{LinregBufferingPrediction}(object)
 }
 \arguments{
 \item{object}{A \code{BufferingPrediction} object.}
 }
 \value{
 The requested matrix, or \code{NULL} for results not yet computed.
+
+\code{regression_results()} returns a list with \code{scores}, \code{p_values},
+\code{slopes}, and \code{covariate}. The matrices have expression genes in rows and
+fitness genes in columns; \code{covariate} is the adjustment column name or
+\code{NULL} if no adjustment was used.
 }
 \description{
 Access buffering prediction data and results

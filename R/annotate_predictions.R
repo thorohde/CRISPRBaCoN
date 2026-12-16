@@ -22,6 +22,8 @@
 #' @param coex_z_score Minimum expression correlation z-score for flagging
 #'   coexpressed predictions for the same fitness gene.
 #' @param include_fdr Whether to calculate the cumulative FDR estimate.
+#' @param coexpression_source Use `"normalized"` for the current expression
+#'   values or `"original"` for the original expression values in the object.
 #' @return The predictions with a column for each true-positive set, combined
 #'   `true_positive` and `protected` flags, `sorted_pair`, `proximity` and
 #'   `coexpressed` columns, and, if requested, an `FDR` estimate. The FDR is
@@ -50,7 +52,8 @@ methods::setGeneric(
     protect_self_pairs = TRUE,
     count_self_pairs_as_positive = TRUE,
     coex_z_score = 3,
-    include_fdr = TRUE
+    include_fdr = TRUE,
+    coexpression_source = "normalized"
   ) {
     methods::standardGeneric("annotate_predictions")
   }
@@ -70,7 +73,8 @@ methods::setMethod(
     protect_self_pairs = TRUE,
     count_self_pairs_as_positive = TRUE,
     coex_z_score = 3,
-    include_fdr = TRUE
+    include_fdr = TRUE,
+    coexpression_source = "normalized"
   ) {
     if (
       is.null(true_positive_pairs) ||
@@ -130,13 +134,17 @@ methods::setMethod(
       (protect_self_pairs & .self)
     .predictions$proximity <- .predictions$sorted_pair %in% proximity_pairs
 
-    .coexpression <- stats::cor(
-      expression_matrix(object),
-      use = "pairwise.complete.obs"
-    )
+    coexpression_source <- match.arg(coexpression_source, c("normalized", "original"))
+    .expression <- if (coexpression_source == "original") {
+      original_expression(object)
+    } else {
+      expression_matrix(object)
+    }
+    .coexpression <- stats::cor(.expression, use = "pairwise.complete.obs")
     diag(.coexpression) <- NA
     .coexpression <- (.coexpression - mean(.coexpression, na.rm = TRUE)) /
       stats::sd(.coexpression, na.rm = TRUE)
+
     .predictions$coexpressed <- FALSE
     for (.group in split(
       seq_len(nrow(.predictions)),

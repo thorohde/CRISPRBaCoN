@@ -14,7 +14,8 @@ annotate_predictions(
   protect_self_pairs = TRUE,
   count_self_pairs_as_positive = TRUE,
   coex_z_score = 3,
-  include_fdr = TRUE
+  include_fdr = TRUE,
+  coexpression_source = "normalized"
 )
 
 \S4method{annotate_predictions}{BufferingPrediction}(
@@ -26,7 +27,8 @@ annotate_predictions(
   protect_self_pairs = TRUE,
   count_self_pairs_as_positive = TRUE,
   coex_z_score = 3,
-  include_fdr = TRUE
+  include_fdr = TRUE,
+  coexpression_source = "normalized"
 )
 }
 \arguments{
@@ -53,6 +55,9 @@ default to \code{TRUE}.}
 coexpressed predictions for the same fitness gene.}
 
 \item{include_fdr}{Whether to calculate the cumulative FDR estimate.}
+
+\item{coexpression_source}{Use \code{"normalized"} for the current expression
+values or \code{"original"} for the original expression values in the object.}
 }
 \value{
 The predictions with a column for each true-positive set, combined

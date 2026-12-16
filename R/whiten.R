@@ -43,6 +43,12 @@ methods::setMethod(
 
     object@correlations <- NULL
     object@bacon_scores <- NULL
+    if (methods::is(object, "LinregBufferingPrediction")) {
+      object@regression_scores <- NULL
+      object@regression_p_values <- NULL
+      object@regression_slopes <- NULL
+      object@regression_covariate <- NULL
+    }
     object
   }
 )

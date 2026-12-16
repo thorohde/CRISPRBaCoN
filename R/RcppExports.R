@@ -5,3 +5,7 @@ bacon_cpp <- function(input, cf) {
     .Call(`_CRISPRBaCoN_bacon_cpp`, input, cf)
 }
 
+linear_regression_cpp <- function(expression, fitness, adjustment, pairs = NULL) {
+    .Call(`_CRISPRBaCoN_linear_regression_cpp`, expression, fitness, adjustment, pairs)
+}
+

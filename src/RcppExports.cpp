@@ -22,3 +22,17 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// linear_regression_cpp
+Rcpp::List linear_regression_cpp(const Rcpp::NumericMatrix& expression, const Rcpp::NumericMatrix& fitness, const Rcpp::NumericMatrix& adjustment, Rcpp::Nullable<Rcpp::LogicalMatrix> pairs);
+RcppExport SEXP _CRISPRBaCoN_linear_regression_cpp(SEXP expressionSEXP, SEXP fitnessSEXP, SEXP adjustmentSEXP, SEXP pairsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::NumericMatrix& >::type expression(expressionSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::NumericMatrix& >::type fitness(fitnessSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::NumericMatrix& >::type adjustment(adjustmentSEXP);
+    Rcpp::traits::input_parameter< Rcpp::Nullable<Rcpp::LogicalMatrix> >::type pairs(pairsSEXP);
+    rcpp_result_gen = Rcpp::wrap(linear_regression_cpp(expression, fitness, adjustment, pairs));
+    return rcpp_result_gen;
+END_RCPP
+}

@@ -23,9 +23,29 @@ test_that("top predictions rank pairs without annotations", {
   expect_identical(result$rank, 1:2)
   expect_identical(
     names(result),
-    c("expression_gene", "fitness_gene", "score", "correlation", "rank")
+    c("expression_gene", "fitness_gene", "score", "correlation", "reference_correlation", "rank")
   )
   expect_equal(nrow(top_predictions(object, pairs = 1)), 1)
+})
+
+test_that("reference correlations break ties by gene name", {
+  object <- make_top_prediction()
+  object@bacon_scores[, "C"] <- 0.8
+  object@correlations[, "C"] <- c(0.9, 0.2, 0.1)
+  reference <- matrix(
+    c(0.3, 0.7), 2, dimnames = list(c("B", "C"), "C")
+  )
+
+  result <- top_predictions(object, pairs = 2, reference_correlations = reference)
+  expect_identical(result$expression_gene, c("C", "B", "A"))
+  expect_equal(result$reference_correlation, c(0.7, 0.3, NA_real_))
+  expect_equal(result$correlation, c(0.1, 0.2, 0.9))
+  expect_equal(nrow(top_predictions(object, pairs = 10)), 3)
+
+  reference[, "C"] <- 0.5
+  result <- top_predictions(object, reference_correlations = reference)
+  expect_identical(result$expression_gene, c("B", "C", "A"))
+  expect_identical(top_predictions(object)$expression_gene, c("A", "B", "C"))
 })
 
 test_that("top predictions include all pairs tied at the score cutoff", {
@@ -70,6 +90,22 @@ test_that("predictions can be annotated with cumulative FDR", {
     annotate_predictions(object, predictions, NULL, character()),
     "Provide reference"
   )
+})
+
+test_that("coexpression can use original or current expression", {
+  object <- make_top_prediction()
+  SummarizedExperiment::assay(object@expression)["B", ] <- 4:1
+  predictions <- top_predictions(object)
+  annotate <- function(...) {
+    annotate_predictions(
+      object, predictions, list(), character(), coex_z_score = 0, ...
+    )$coexpressed
+  }
+
+  expect_identical(annotate(), c(FALSE, FALSE))
+  expect_identical(annotate(coexpression_source = "normalized"), annotate())
+  expect_identical(annotate(coexpression_source = "original"), c(FALSE, TRUE))
+  expect_error(annotate(coexpression_source = "other"), "arg")
 })
 
 test_that("reference sets protect overlapping false positives and self-pairs", {

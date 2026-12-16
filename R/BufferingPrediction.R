@@ -52,6 +52,30 @@ methods::setClass(
   prototype = list(correlations = NULL, bacon_scores = NULL)
 )
 
+#' Linear regression buffering prediction results
+#'
+#' @slot regression_scores Signed negative log10 p-value matrix, or `NULL`.
+#' @slot regression_p_values Regression p-value matrix, or `NULL`.
+#' @slot regression_slopes Regression slope matrix, or `NULL`.
+#' @slot regression_covariate Name of the adjustment covariate, or `NULL`.
+#' @exportClass LinregBufferingPrediction
+methods::setClass(
+  "LinregBufferingPrediction",
+  contains = "BufferingPrediction",
+  slots = c(
+    regression_scores = "ANY",
+    regression_p_values = "ANY",
+    regression_slopes = "ANY",
+    regression_covariate = "ANY"
+  ),
+  prototype = list(
+    regression_scores = NULL,
+    regression_p_values = NULL,
+    regression_slopes = NULL,
+    regression_covariate = NULL
+  )
+)
+
 methods::setValidity("BufferingPrediction", function(object) {
   for (.input in list(object@expression, object@fitness)) {
     .matrix <- SummarizedExperiment::assay(.input)
@@ -196,9 +220,12 @@ BufferingPrediction <- function(
     .experiment
   }
 
+  .expression <- .as_experiment(expression)
+  SummarizedExperiment::assay(.expression, "original") <- t(expression)
+
   methods::new(
     "BufferingPrediction",
-    expression = .as_experiment(expression),
+    expression = .expression,
     fitness = .as_experiment(fitness),
     cell_line_metadata = cell_line_metadata,
     gene_metadata = gene_metadata
