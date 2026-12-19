@@ -34,9 +34,8 @@ chosen batch column. Required for gene correction.}
 \item{gene_column}{Name of the gene identifier column.}
 }
 \value{
-A batch-corrected matrix in the original orientation, or \code{NULL} for
-an unsupported gene correction method. Missing gene batch labels are
-assigned \code{"Unknown"}.
+A batch-corrected matrix in the original orientation. Missing gene
+batch labels are assigned \code{"Unknown"}.
 }
 \description{
 Apply \code{\link[sva:ComBat]{sva::ComBat()}} using cell-line or gene covariates as batch labels.

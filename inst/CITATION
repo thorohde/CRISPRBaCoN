@@ -1,0 +1,17 @@
+bibentry(
+  bibtype = "Article",
+  title = "BaCoN (Balanced Correlation Network) improves prediction of gene buffering",
+  author = c(
+    person("Thomas", "Rohde"),
+    person("Talip Yasir", "Demirtas"),
+    person("Sebastian", "Süsser"),
+    person("Angela Helen", "Shaw"),
+    person("Manuel", "Kaulich"),
+    person("Maximilian", "Billmann")
+  ),
+  journal = "Molecular Systems Biology",
+  year = "2025",
+  volume = "21",
+  pages = "807--824",
+  doi = "10.1038/s44320-025-00103-7"
+)

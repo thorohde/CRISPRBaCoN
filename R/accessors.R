@@ -86,7 +86,9 @@ methods::setGeneric("regression_results", function(object) {
 
 #' @rdname expression_matrix
 #' @export
-methods::setMethod("regression_results", "LinregBufferingPrediction", function(object) {
+methods::setMethod("regression_results", "LinregBufferingPrediction", function(
+  object
+) {
   list(
     scores = object@regression_scores,
     p_values = object@regression_p_values,

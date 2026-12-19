@@ -10,7 +10,8 @@
 #'   correlations.
 #' @param cf Correction factor used when comparing correlation values.
 #'   Defaults to 0.05.
-#' @param verbose Accepted for compatibility; `BaCoN()` does not display progress.
+#' @param verbose Accepted for compatibility; `BaCoN()` does not display
+#'   progress.
 #'
 #' @returns For a matrix, a BaCoN score matrix with the same dimensions and
 #'   names. Its `BaCoN_attributes` attribute contains the sum of the number of

@@ -32,8 +32,13 @@ sort_gene_pairs <- function(
     stopifnot(
       "Provide either pairs or g1 and g2." = missing(g1) && missing(g2)
     )
-    g1 <- stringr::str_split_i(pairs, pattern = pair_sep, 1)
-    g2 <- stringr::str_split_i(pairs, pattern = pair_sep, 2)
+    .split <- strsplit(pairs, split = pair_sep, perl = TRUE)
+    .empty <- !is.na(pairs) & pairs == ""
+    .trailing <- !is.na(pairs) & grepl(paste0("(?:", pair_sep, ")$"), pairs, perl = TRUE)
+    .split[.empty] <- list("")
+    .split[.trailing & !.empty] <- lapply(.split[.trailing & !.empty], c, "")
+    g1 <- vapply(.split, `[`, character(1), 1)
+    g2 <- vapply(.split, `[`, character(1), 2)
   } else {
     stopifnot(
       "Both g1 and g2 are required." = !missing(g1) && !missing(g2),

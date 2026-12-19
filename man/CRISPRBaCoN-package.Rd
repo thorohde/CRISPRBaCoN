@@ -9,6 +9,14 @@
 Compute balanced correlation networks from gene expression and fitness data
 using \code{\link[=BaCoN]{BaCoN()}} to help predict gene buffering relationships.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/thorohde/CRISPRBaCoN}
+  \item Report bugs at \url{https://github.com/thorohde/CRISPRBaCoN/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Thomas Rohde \email{trohde.bioinformatics@gmail.com} (\href{https://orcid.org/0009-0004-5159-4635}{ORCID})
 

@@ -4,6 +4,19 @@ Buffering between genes, where one gene can compensate for the loss of another g
 
 `CRISPRBaCoN` is the R package containing the functions required to compute a `BaCoN` matrix. 
 
+# Installation
+
+Once `CRISPRBaCoN` is available on Bioconductor, install it with:
+
+```{r}
+if (!require("BiocManager", quietly = TRUE)) {
+	install.packages("BiocManager")
+	}
+BiocManager::install("CRISPRBaCoN")
+```
+
+Until then, use the GitHub installation instructions below.
+
 # Quickstart
 
 The quickest way to compute a `BaCoN` matrix is:

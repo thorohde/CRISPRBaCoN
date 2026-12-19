@@ -4,7 +4,9 @@ test_that("linear regression matches lm with aligned covariates", {
   expression <- matrix(rnorm(24), 12, dimnames = list(cells, c("A", "B")))
   effect <- matrix(rnorm(24), 12, dimnames = list(cells, c("A", "B")))
   metadata <- data.frame(cell_line = rev(cells), lineage = rep(c("x", "y"), 6))
-  object <- BufferingPrediction(expression, effect, cell_line_metadata = metadata)
+  object <- BufferingPrediction(
+    expression, effect, cell_line_metadata = metadata
+  )
 
   for (covariate in list(NULL, "lineage")) {
     result <- linear_regression(object, covariate = covariate)
@@ -19,14 +21,18 @@ test_that("linear regression matches lm with aligned covariates", {
     expect_s4_class(result, "LinregBufferingPrediction")
     expect_equal(result@regression_slopes["B", "A"], slope)
     expect_equal(result@regression_p_values["B", "A"], p_value)
-    expect_equal(result@regression_scores["B", "A"], sign(slope) * -log10(p_value))
+    expect_equal(
+      result@regression_scores["B", "A"], sign(slope) * -log10(p_value)
+    )
     expect_identical(result@regression_covariate, covariate)
   }
 })
 
 test_that("regression respects pair masks and ranks ties by reference", {
   set.seed(21)
-  x <- matrix(rnorm(30), 10, dimnames = list(paste0("cell", 1:10), c("A", "B", "C")))
+  x <- matrix(
+    rnorm(30), 10, dimnames = list(paste0("cell", 1:10), c("A", "B", "C"))
+  )
   object <- BufferingPrediction(x, x)
   pairs <- matrix(FALSE, 3, 3, dimnames = list(colnames(x), colnames(x)))
   pairs[1:2, 3] <- TRUE
@@ -37,10 +43,14 @@ test_that("regression respects pair masks and ranks ties by reference", {
   result@regression_scores[1:2, 3] <- 2
   reference <- matrix(0, 3, 3, dimnames = dimnames(pairs))
   reference[1:2, 3] <- c(0.1, 0.8)
-  ranked <- top_predictions(result, pairs = 1, score = "regression", reference_correlations = reference)
+  ranked <- top_predictions(
+    result, pairs = 1, score = "regression", reference_correlations = reference
+  )
   expect_identical(ranked$expression_gene, c("B", "A"))
   expect_equal(ranked$reference_correlation, c(0.8, 0.1))
-  expect_error(top_predictions(object, score = "regression"), "linear_regression")
+  expect_error(
+    top_predictions(object, score = "regression"), "linear_regression"
+  )
 })
 
 test_that("fast regression matches the slow implementation", {
@@ -59,7 +69,9 @@ test_that("fast regression matches the slow implementation", {
   )
   metadata$numeric[3] <- NA_real_
   metadata$lineage[4] <- NA
-  object <- BufferingPrediction(expression, effect, cell_line_metadata = metadata)
+  object <- BufferingPrediction(
+    expression, effect, cell_line_metadata = metadata
+  )
   pairs <- matrix(TRUE, 4, 4, dimnames = list(genes, genes))
   pairs[1, 2] <- FALSE
   pairs[2, 3] <- NA

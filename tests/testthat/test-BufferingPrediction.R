@@ -250,3 +250,21 @@ test_that("ComBat matches matrix correction and clears results", {
   expect_null(correlations(result))
   expect_null(bacon_scores(result))
 })
+
+test_that("ComBat rejects unsupported gene methods", {
+  object <- make_prediction(make_prediction_inputs())
+  expect_error(
+    combat(object, method = "batch", axis = "genes"),
+    "Gene correction method must be"
+  )
+  expect_error(
+    combat_correction(expression_matrix(object), "batch", axis = "genes"),
+    "Gene correction method must be"
+  )
+})
+
+test_that("ComBat reports missing cell-line metadata", {
+  inputs <- make_prediction_inputs()
+  object <- BufferingPrediction(inputs$expression, inputs$fitness)
+  expect_error(combat(object, method = "batch"), "chosen method")
+})

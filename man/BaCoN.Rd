@@ -20,7 +20,8 @@ correlations.}
 \item{cf}{Correction factor used when comparing correlation values.
 Defaults to 0.05.}
 
-\item{verbose}{Accepted for compatibility; \code{BaCoN()} does not display progress.}
+\item{verbose}{Accepted for compatibility; \code{BaCoN()} does not display
+progress.}
 }
 \value{
 For a matrix, a BaCoN score matrix with the same dimensions and

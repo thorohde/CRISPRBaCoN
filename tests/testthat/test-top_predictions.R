@@ -23,7 +23,10 @@ test_that("top predictions rank pairs without annotations", {
   expect_identical(result$rank, 1:2)
   expect_identical(
     names(result),
-    c("expression_gene", "fitness_gene", "score", "correlation", "reference_correlation", "rank")
+    c(
+      "expression_gene", "fitness_gene", "score", "correlation",
+      "reference_correlation", "rank"
+    )
   )
   expect_equal(nrow(top_predictions(object, pairs = 1)), 1)
 })
@@ -36,7 +39,9 @@ test_that("reference correlations break ties by gene name", {
     c(0.3, 0.7), 2, dimnames = list(c("B", "C"), "C")
   )
 
-  result <- top_predictions(object, pairs = 2, reference_correlations = reference)
+  result <- top_predictions(
+    object, pairs = 2, reference_correlations = reference
+  )
   expect_identical(result$expression_gene, c("C", "B", "A"))
   expect_equal(result$reference_correlation, c(0.7, 0.3, NA_real_))
   expect_equal(result$correlation, c(0.1, 0.2, 0.9))

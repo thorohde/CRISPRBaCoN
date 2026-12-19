@@ -134,7 +134,9 @@ methods::setMethod(
       (protect_self_pairs & .self)
     .predictions$proximity <- .predictions$sorted_pair %in% proximity_pairs
 
-    coexpression_source <- match.arg(coexpression_source, c("normalized", "original"))
+    coexpression_source <- match.arg(
+      coexpression_source, c("normalized", "original")
+    )
     .expression <- if (coexpression_source == "original") {
       original_expression(object)
     } else {

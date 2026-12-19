@@ -16,7 +16,5 @@
 #' @importFrom purrr map_lgl
 #' @importFrom purrr set_names
 #' @importFrom stats cor
-#' @importFrom stringr str_glue
-#' @importFrom stringr str_split_i
 ## usethis namespace: end
 NULL

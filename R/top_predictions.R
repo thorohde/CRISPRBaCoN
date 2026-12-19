@@ -28,7 +28,9 @@
 #' prediction <- BaCoN(prediction, verbose = FALSE)
 #' top_predictions(prediction, pairs = 5)
 #' @export
-methods::setGeneric("top_predictions", function(object, pairs = 10000, reference_correlations = NULL, score = "BaCoN") {
+methods::setGeneric("top_predictions", function(
+  object, pairs = 10000, reference_correlations = NULL, score = "BaCoN"
+) {
   methods::standardGeneric("top_predictions")
 })
 
@@ -37,7 +39,9 @@ methods::setGeneric("top_predictions", function(object, pairs = 10000, reference
 methods::setMethod(
   "top_predictions",
   "BufferingPrediction",
-  function(object, pairs = 10000, reference_correlations = NULL, score = "BaCoN") {
+  function(
+    object, pairs = 10000, reference_correlations = NULL, score = "BaCoN"
+  ) {
     score <- match.arg(score, c("BaCoN", "correlation", "regression"))
     .scores <- switch(score,
       BaCoN = object@bacon_scores,
@@ -54,7 +58,10 @@ methods::setMethod(
       } else if (score == "correlation") {
         "Correlations have not been computed; call correlate() first."
       } else {
-        "Regression scores have not been computed; call linear_regression() first."
+        paste0(
+          "Regression scores have not been computed; ",
+          "call linear_regression() first."
+        )
       })
     }
 
@@ -66,16 +73,28 @@ methods::setMethod(
     }
     .reference <- rep(NA_real_, nrow(.indices))
     if (!is.null(reference_correlations)) {
-      .rows <- match(rownames(.scores)[.indices[, 1]], rownames(reference_correlations))
-      .cols <- match(colnames(.scores)[.indices[, 2]], colnames(reference_correlations))
+      .rows <- match(
+        rownames(.scores)[.indices[, 1]], rownames(reference_correlations)
+      )
+      .cols <- match(
+        colnames(.scores)[.indices[, 2]], colnames(reference_correlations)
+      )
       .matched <- !is.na(.rows) & !is.na(.cols)
-      .reference[.matched] <- reference_correlations[cbind(.rows[.matched], .cols[.matched])]
+      .reference[.matched] <- reference_correlations[
+        cbind(.rows[.matched], .cols[.matched])
+      ]
     }
-    .tie_breaker <- if (is.null(reference_correlations)) .correlations else .reference
-    .order <- order(-.scores[.indices], -.tie_breaker, seq_len(nrow(.indices)), na.last = TRUE)
-    .selected <- head(.order, pairs)
+    .tie_breaker <- if (is.null(reference_correlations)) {
+      .correlations
+    } else {
+      .reference
+    }
+    .order <- order(
+      -.scores[.indices], -.tie_breaker, seq_len(nrow(.indices)), na.last = TRUE
+    )
+    .selected <- utils::head(.order, pairs)
     if (length(.selected) > 0) {
-      .cutoff <- .scores[.indices][tail(.selected, 1)]
+      .cutoff <- .scores[.indices][utils::tail(.selected, 1)]
       .order <- .order[.scores[.indices][.order] >= .cutoff]
     } else {
       .order <- .selected

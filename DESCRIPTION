@@ -5,8 +5,12 @@ Authors@R:
     person("Thomas", "Rohde", email = "trohde.bioinformatics@gmail.com",
            role = c("aut", "cre"), comment = c(ORCID = "0009-0004-5159-4635"))
 Description: Computes balanced correlation networks from gene expression and
-    fitness data to help predict gene buffering relationships. Provides tools
-    for transforming correlation matrices.
+    fitness data to help predict gene buffering relationships. The BaCoN
+    method transforms correlation matrices to highlight relationships that are
+    specific to each gene. Provides tools for ranking candidate gene pairs and
+    preparing data for analysis.
+URL: https://github.com/thorohde/CRISPRBaCoN
+BugReports: https://github.com/thorohde/CRISPRBaCoN/issues
 biocViews: GeneExpression, NetworkInference, FunctionalPrediction, CRISPR, FunctionalGenomics
 License: MIT + file LICENSE
 Encoding: UTF-8
@@ -14,12 +18,10 @@ SystemRequirements: Quarto command line tool
 Roxygen: list(markdown = TRUE)
 Imports: 
     data.table,
-    dplyr,
     methods,
     purrr,
     Rcpp,
     stats,
-    stringr,
     SummarizedExperiment,
     sva,
     whitening

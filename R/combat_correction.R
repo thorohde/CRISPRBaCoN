@@ -14,9 +14,8 @@
 #'   chosen batch column. Required for gene correction.
 #' @param gene_column Name of the gene identifier column.
 #'
-#' @return A batch-corrected matrix in the original orientation, or `NULL` for
-#'   an unsupported gene correction method. Missing gene batch labels are
-#'   assigned `"Unknown"`.
+#' @return A batch-corrected matrix in the original orientation. Missing gene
+#'   batch labels are assigned `"Unknown"`.
 #' @examples
 #' set.seed(42)
 #' x <- matrix(rnorm(80), 8,
@@ -29,8 +28,6 @@
 #' )
 #' dim(corrected)
 #' @import data.table
-#' @importFrom stringr str_c
-#' @export combat_correction
 
 combat_correction <- function(
   matrix,
@@ -42,6 +39,10 @@ combat_correction <- function(
   gene_column = "symbol"
 ) {
   axis <- match.arg(axis)
+
+  if (axis == "genes" && !method %in% c("chromosome", "chromosome_arm")) {
+    stop('Gene correction method must be "chromosome" or "chromosome_arm".')
+  }
 
   stopifnot(
     "The matrix has to have cell lines as rows and genes as columns!" = nrow(
@@ -68,16 +69,15 @@ combat_correction <- function(
   }
 
   if (method %in% c("chromosome", "chromosome_arm")) {
-    .batch <- dplyr::distinct(gene_covariates[,
-                                .SD,
-                                .SDcols = c(gene_column, method)
-                              ])
+    .batch <- unique(gene_covariates[
+      , .SD, .SDcols = c(gene_column, method)
+    ])
     .batch <- .batch[colnames(matrix), on = gene_column]
     data.table::setnames(.batch, method, "batch")
     data.table::set(.batch, which(is.na(.batch[["batch"]])), "batch", "Unknown")
 
     if (.batch[, any(duplicated(get(gene_column)))]) {
-      warning(str_c("Duplicated genes in batch information!"))
+      warning("Duplicated genes in batch information!")
     }
 
     .batch <- .batch[, get("batch")]
