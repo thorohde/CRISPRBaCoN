@@ -1,0 +1,27 @@
+name: BiocCheck
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  BiocCheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: bioc-devel
+          use-public-rspm: true
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: bioc::BiocCheck
+          needs: check
+      - name: Build package
+        run: R CMD build .
+      - name: Run BiocCheck
+        run: R CMD BiocCheck CRISPRBaCoN_*.tar.gz
