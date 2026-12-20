@@ -84,3 +84,32 @@ test_that("fast regression matches the slow implementation", {
     }
   }
 })
+
+test_that("regression retains usable pairs when others cannot be fitted", {
+  cells <- paste0("cell", 1:6)
+  genes <- c("A", "B")
+  expression <- matrix(
+    c(1, 2, NA, NA, NA, NA, 1, 2, 4, 3, 6, 5),
+    6, dimnames = list(cells, genes)
+  )
+  effect <- matrix(
+    c(NA, NA, 3, 4, 5, 6, 6, 4, 3, 5, 1, 2),
+    6, dimnames = list(cells, genes)
+  )
+  metadata <- data.frame(
+    cell_line = cells, group = c("a", "a", "a", "b", "a", "b")
+  )
+  object <- BufferingPrediction(expression, effect, cell_line_metadata = metadata)
+  pairs <- matrix(TRUE, 2, 2, dimnames = list(genes, genes))
+
+  for (covariate in list(NULL, "group")) {
+    result <- suppressWarnings(regression_results(
+      linear_regression(object, covariate = covariate, pairs = pairs)
+    ))
+    for (name in c("slopes", "p_values", "scores")) {
+      expect_true(is.na(result[[name]]["A", "A"]))
+      expect_true(is.finite(result[[name]]["B", "B"]))
+      if (!is.null(covariate)) expect_true(is.na(result[[name]]["A", "B"]))
+    }
+  }
+})

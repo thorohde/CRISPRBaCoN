@@ -1,0 +1,6 @@
+^LICENSE\.md$
+^\.lintr$
+^AGENTS\.md$
+^package_management\.Rmd$
+^vignettes/tutorial\.pdf$
+^vignettes/tutorial_files$

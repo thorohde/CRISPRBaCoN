@@ -9,10 +9,12 @@
 #' @param n Number of row names and column names to sample without replacement.
 #'   Defaults to 1000 or the smaller matrix dimension, whichever is less.
 #'   Must not exceed the number of rows or columns of `cormat`.
+#' @param na.omit Whether to omit sampled pairs where both the correlation and
+#'   BaCoN score are missing. Defaults to `FALSE`.
 #'
-#' @returns `TRUE` if all non-missing comparisons match, and `FALSE` otherwise.
-#'   Missing comparisons are ignored. If no non-missing comparisons are
-#'   available, a warning is issued and `TRUE` is returned.
+#' @returns `"Passed"` if all checked scores match, `"Failed"` if a score or
+#'   missingness pattern does not match, and `"Inconclusive"` if matching
+#'   missing values are not omitted or no numeric scores can be checked.
 #' @examples
 #' correlations <- matrix(c(0.2, -0.5, 0.8, 0.1), nrow = 2,
 #'                        dimnames = list(c("gene1", "gene2"),
@@ -25,7 +27,8 @@ BaCoN_sanity_check <- function(
   cormat,
   bacon_mat,
   cf = 0.05,
-  n = min(1000, nrow(cormat), ncol(cormat))
+  n = min(1000, nrow(cormat), ncol(cormat)),
+  na.omit = FALSE
 ) {
   y <- sum(dim(cormat)[seq_len(2)])
 
@@ -67,9 +70,25 @@ BaCoN_sanity_check <- function(
     }
   )
 
-  .comparison <- .x$bacon == .x$bacon_check
-  if (!any(!is.na(.comparison))) {
-    warning("No non-missing comparisons are available.")
+  .missing_cor <- is.na(.x$cor)
+  .missing_bacon <- is.na(.x$bacon)
+  if (any(.missing_cor != .missing_bacon)) {
+    return("Failed")
   }
-  all(.comparison, na.rm = TRUE)
+  .checked <- !.missing_cor
+  if (any(.x$bacon[.checked] != .x$bacon_check[.checked])) {
+    return("Failed")
+  }
+  if (any(.missing_cor) && !na.omit) {
+    warning(paste0(
+      "The sampled pairs contain matching missing values. ",
+      "Use `na.omit = TRUE` to omit them from the check."
+    ))
+    return("Inconclusive")
+  }
+  if (!any(.checked)) {
+    warning("No non-missing sampled pairs are available to check.")
+    return("Inconclusive")
+  }
+  "Passed"
 }

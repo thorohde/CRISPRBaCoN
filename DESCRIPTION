@@ -14,7 +14,7 @@ BugReports: https://github.com/thorohde/CRISPRBaCoN/issues
 biocViews: GeneExpression, NetworkInference, FunctionalPrediction, CRISPR, FunctionalGenomics
 License: MIT + file LICENSE
 Encoding: UTF-8
-SystemRequirements: Quarto command line tool
+SystemRequirements: quarto
 Roxygen: list(markdown = TRUE)
 Imports: 
     data.table,
@@ -29,7 +29,6 @@ LinkingTo:
     Rcpp
 Depends: 
     R (>= 4.1.0)
-LazyData: true
 Suggests: 
     knitr,
     quarto,

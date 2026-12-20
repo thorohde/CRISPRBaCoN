@@ -16,17 +16,6 @@
 #'
 #' @return A batch-corrected matrix in the original orientation. Missing gene
 #'   batch labels are assigned `"Unknown"`.
-#' @examples
-#' set.seed(42)
-#' x <- matrix(rnorm(80), 8,
-#'   dimnames = list(paste0("cell", 1:8), paste0("gene", 1:10)))
-#' metadata <- data.table::data.table(
-#'   cell_line = rownames(x), batch = rep(c("a", "b"), each = 4)
-#' )
-#' corrected <- combat_correction(
-#'   x, method = "batch", cell_line_covariates = metadata
-#' )
-#' dim(corrected)
 #' @import data.table
 
 combat_correction <- function(

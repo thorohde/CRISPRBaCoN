@@ -37,7 +37,7 @@ Rcpp::List linear_regression_cpp(const Rcpp::NumericMatrix& expression,
         if (complete) rows.push_back(i);
       }
       int n = rows.size();
-      if (n == 0) Rcpp::stop("0 (non-NA) cases");
+      if (n == 0) continue;
       std::vector<double> x(n * p), y(n), residuals(n), qty(n), coefficients(p),
         qraux(p), work(2 * p);
       std::vector<int> pivot(p);

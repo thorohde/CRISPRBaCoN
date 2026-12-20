@@ -8,7 +8,8 @@ BaCoN_sanity_check(
   cormat,
   bacon_mat,
   cf = 0.05,
-  n = min(1000, nrow(cormat), ncol(cormat))
+  n = min(1000, nrow(cormat), ncol(cormat)),
+  na.omit = FALSE
 )
 }
 \arguments{
@@ -21,11 +22,14 @@ BaCoN_sanity_check(
 \item{n}{Number of row names and column names to sample without replacement.
 Defaults to 1000 or the smaller matrix dimension, whichever is less.
 Must not exceed the number of rows or columns of \code{cormat}.}
+
+\item{na.omit}{Whether to omit sampled pairs where both the correlation and
+BaCoN score are missing. Defaults to \code{FALSE}.}
 }
 \value{
-\code{TRUE} if all non-missing comparisons match, and \code{FALSE} otherwise.
-Missing comparisons are ignored. If no non-missing comparisons are
-available, a warning is issued and \code{TRUE} is returned.
+\code{"Passed"} if all checked scores match, \code{"Failed"} if a score or
+missingness pattern does not match, and \code{"Inconclusive"} if matching
+missing values are not omitted or no numeric scores can be checked.
 }
 \description{
 Recomputes scores for sampled row and column names and compares them with

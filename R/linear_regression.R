@@ -155,6 +155,11 @@ linear_regression_slow <- function(object, covariate = NULL, pairs = NULL) {
     }
     for (.j in .selected) {
       .data$expression <- .expression[, .j]
+      .complete <- stats::complete.cases(.data)
+      if (!any(.complete)) next
+      if (!is.null(covariate) &&
+            (is.factor(.data[[covariate]]) || is.character(.data[[covariate]])) &&
+            length(unique(.data[[covariate]][.complete])) < 2L) next
       .coefficients <- summary(stats::lm(.formula, data = .data))$coefficients
       if ("expression" %in% rownames(.coefficients)) {
         .p_values[.j, .i] <- .coefficients["expression", "Pr(>|t|)"]
