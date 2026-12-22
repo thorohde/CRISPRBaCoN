@@ -36,4 +36,6 @@ jobs:
         with:
           extra-packages: any::rcmdcheck
           needs: check
+      - name: Install package for vignette building
+        run: R CMD INSTALL .
       - uses: r-lib/actions/check-r-package@v2

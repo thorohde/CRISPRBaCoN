@@ -29,6 +29,8 @@ jobs:
           needs: check
       - name: Check repository
         run: Rscript -e 'BiocCheck::BiocCheckGitClone(".", `quit-with-status` = TRUE)'
+      - name: Install package for vignette building
+        run: R CMD INSTALL .
       - name: Build package
         run: R CMD build .
       - name: Run BiocCheck
