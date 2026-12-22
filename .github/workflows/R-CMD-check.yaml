@@ -34,8 +34,6 @@ jobs:
           sudo tar -xJf /tmp/gettext.tar.xz -C /
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          extra-packages: any::rcmdcheck, local::.
           needs: check
-      - name: Install package for vignette building
-        run: R CMD INSTALL .
       - uses: r-lib/actions/check-r-package@v2
