@@ -24,9 +24,14 @@ jobs:
       - name: Set up Bioconductor development
         run: |
           install.packages("BiocManager")
-          BiocManager::install(version = "devel", ask = FALSE)
+          BiocManager::install(version = "devel", ask = FALSE, update = FALSE)
         shell: Rscript {0}
       - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Install gettext on macOS
+        if: runner.os == 'macOS'
+        run: |
+          curl -fsSL https://mac.r-project.org/bin/darwin20/arm64/gettext-0.22.5-darwin.20-arm64.tar.xz -o /tmp/gettext.tar.xz
+          sudo tar -xJf /tmp/gettext.tar.xz -C /
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: any::rcmdcheck

@@ -1,5 +1,10 @@
 # CRISPRBaCoN
 
+[![R CMD check](https://github.com/thorohde/CRISPRBaCoN/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/thorohde/CRISPRBaCoN/actions/workflows/R-CMD-check.yaml)
+[![BiocCheck](https://github.com/thorohde/CRISPRBaCoN/actions/workflows/BiocCheck.yaml/badge.svg)](https://github.com/thorohde/CRISPRBaCoN/actions/workflows/BiocCheck.yaml)
+[![GitHub issues](https://img.shields.io/github/issues/thorohde/CRISPRBaCoN)](https://github.com/thorohde/CRISPRBaCoN/issues)
+[![GitHub pull requests](https://img.shields.io/github/issues-pr/thorohde/CRISPRBaCoN)](https://github.com/thorohde/CRISPRBaCoN/pulls)
+
 Buffering between genes, where one gene can compensate for the loss of another gene, is fundamental for robust cellular functions. While experimentally testing all possible gene pairs is infeasible, gene buffering can be predicted genome-wide under the assumption that a gene’s buffering capacity depends on its expression level and its absence primes a severe fitness phenotype of the buffered gene. We developed BaCoN (Balanced Correlation Network), a post hoc unsupervised correction method that amplifies specific signals in expression-vs-fitness correlation networks. We quantified 147 million potential buffering relationships by associating CRISPR-Cas9-screening fitness effects with transcriptomic data across 1019 Cancer Dependency Map (DepMap) cell lines. BaCoN outperformed state-of-the-art methods, including multiple linear regression based on our compiled gene buffering prediction metrics. Combining BaCoN with batch correction or Cholesky data whitening further boosts predictive performance. We characterized 808 high-confidence buffering predictions and found that in contrast to buffering gene pairs overall, buffering paralogs were on different chromosomes. BaCoN performance increases with more screens and genes considered, making it a valuable tool for gene buffering predictions from the growing DepMap.
 
 `CRISPRBaCoN` is the R package containing the functions required to compute a `BaCoN` matrix. 
