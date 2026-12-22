@@ -6,7 +6,16 @@ Buffering between genes, where one gene can compensate for the loss of another g
 
 # Installation
 
-Once `CRISPRBaCoN` is available on Bioconductor, install it with:
+Install `CRISPRBaCoN` from GitHub:
+
+```{r}
+if (!require("devtools", quietly = TRUE)) {
+	install.packages("devtools")
+	}
+devtools::install_github("thorohde/CRISPRBaCoN")
+```
+
+Once `CRISPRBaCoN` is available on Bioconductor, it can also be installed with:
 
 ```{r}
 if (!require("BiocManager", quietly = TRUE)) {
@@ -15,29 +24,17 @@ if (!require("BiocManager", quietly = TRUE)) {
 BiocManager::install("CRISPRBaCoN")
 ```
 
-Until then, use the GitHub installation instructions below.
-
 # Quickstart
 
 The quickest way to compute a `BaCoN` matrix is:
 
-1. Install `devtools` from CRAN:
+1. Load the `CRISPRBaCoN` package into your workspace:
 
 ```{r}
-if (!require("devtools", quietly = TRUE)) {
-	install.packages("devtools")
-	}
-```
-
-2. Install and load the `CRISPRBaCoN` package into your workspace:
-
-```{r}
-devtools::install_github("thorohde/CRISPRBaCoN")
-
 library(CRISPRBaCoN)
 ```
 
-3. Compute a BaCoN matrix:
+2. Compute a BaCoN matrix:
 
 ```{r}
 bacon_matrix <- BaCoN(correlation_matrix)

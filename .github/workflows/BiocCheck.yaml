@@ -1,6 +1,7 @@
 name: BiocCheck
 
 on:
+  push:
   pull_request:
   workflow_dispatch:
 
@@ -26,6 +27,8 @@ jobs:
         with:
           extra-packages: bioc::BiocCheck
           needs: check
+      - name: Check repository
+        run: Rscript -e 'BiocCheck::BiocCheckGitClone(".", `quit-with-status` = TRUE)'
       - name: Build package
         run: R CMD build .
       - name: Run BiocCheck
